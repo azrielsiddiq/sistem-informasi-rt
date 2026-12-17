@@ -2,6 +2,8 @@
     <div class="py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
+            <x-flash-message />
+
             <div class="mb-6">
                 <h2 class="text-xl font-semibold text-gray-800">
                     Pengaduan Warga
@@ -15,13 +17,13 @@
 
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                     <p class="text-sm text-gray-500">Total Pengaduan</p>
-                    <h3 class="text-2xl font-bold text-gray-800 mt-2">12</h3>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-2">{{ $totalPengaduan }}</h3>
                     <p class="text-xs text-gray-400 mt-1">Seluruh pengaduan warga</p>
                 </div>
 
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                     <p class="text-sm text-gray-500">Pengaduan Baru</p>
-                    <h3 class="text-2xl font-bold text-gray-800 mt-2">4</h3>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-2">{{ $pengaduanBaru }}</h3>
                     <p class="text-xs text-gray-400 mt-1">Belum ditangani</p>
                 </div>
 
@@ -53,64 +55,44 @@
                         </thead>
 
                         <tbody class="divide-y divide-gray-100 text-gray-700">
-
-                            <tr>
-                                <td class="px-5 py-4">1</td>
-                                <td class="px-5 py-4">Budi Santoso</td>
-                                <td class="px-5 py-4">Lampu jalan mati</td>
-                                <td class="px-5 py-4">10 Des 2026</td>
-                                <td class="px-5 py-4">
-                                    <span
-                                        class="px-2.5 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-700">
-                                        Baru
-                                    </span>
-                                </td>
-                                <td class="px-5 py-4 text-center">
-                                    <a href="{{ route('seksi-keamanan.pengaduan.detail') }}"
-                                        class="text-blue-600 hover:text-blue-800 font-medium">
-                                        Detail
-                                    </a>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">2</td>
-                                <td class="px-5 py-4">Andi Pratama</td>
-                                <td class="px-5 py-4">Kehilangan helm</td>
-                                <td class="px-5 py-4">09 Des 2026</td>
-                                <td class="px-5 py-4">
-                                    <span
-                                        class="px-2.5 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">
-                                        Selesai
-                                    </span>
-                                </td>
-                                <td class="px-5 py-4 text-center">
-                                    <a href="{{ route('seksi-keamanan.pengaduan.detail') }}"
-                                        class="text-blue-600 hover:text-blue-800 font-medium">
-                                        Detail
-                                    </a>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">3</td>
-                                <td class="px-5 py-4">Dedi Saputra</td>
-                                <td class="px-5 py-4">Keributan malam hari</td>
-                                <td class="px-5 py-4">08 Des 2026</td>
-                                <td class="px-5 py-4">
-                                    <span
-                                        class="px-2.5 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-700">
-                                        Baru
-                                    </span>
-                                </td>
-                                <td class="px-5 py-4 text-center">
-                                    <a href="{{ route('seksi-keamanan.pengaduan.detail') }}"
-                                        class="text-blue-600 hover:text-blue-800 font-medium">
-                                        Detail
-                                    </a>
-                                </td>
-                            </tr>
-
+                            @forelse ($pengaduans as $index => $pengaduan)
+                                <tr>
+                                    <td class="px-5 py-4">{{ $index + 1 }}</td>
+                                    <td class="px-5 py-4">{{ $pengaduan->user?->name ?? 'Warga' }}</td>
+                                    <td class="px-5 py-4">{{ $pengaduan->judul }}</td>
+                                    <td class="px-5 py-4">{{ $pengaduan->created_at?->translatedFormat('d M Y') }}</td>
+                                    <td class="px-5 py-4">
+                                        @if ($pengaduan->status === 'Selesai')
+                                            <span
+                                                class="px-2.5 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">
+                                                Selesai
+                                            </span>
+                                        @elseif ($pengaduan->status === 'Diproses')
+                                            <span
+                                                class="px-2.5 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">
+                                                Diproses
+                                            </span>
+                                        @else
+                                            <span
+                                                class="px-2.5 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-700">
+                                                {{ $pengaduan->status }}
+                                            </span>
+                                        @endif
+                                    </td>
+                                    <td class="px-5 py-4 text-center">
+                                        <a href="{{ route('seksi-keamanan.pengaduan.detail', $pengaduan) }}"
+                                            class="text-blue-600 hover:text-blue-800 font-medium">
+                                            Detail
+                                        </a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="px-5 py-6 text-center text-gray-500">
+                                        Belum ada pengaduan warga.
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>

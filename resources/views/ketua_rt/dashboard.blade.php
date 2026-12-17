@@ -42,21 +42,21 @@
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-            <a href="" class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md">
+            <a href="{{ route('layanan.data-warga.index') }}" class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md">
                 <h3 class="font-semibold text-gray-800">Data Warga</h3>
                 <p class="mt-2 text-sm text-gray-500">
                     Melihat dan mengelola data warga RT.
                 </p>
             </a>
 
-            <a href="" class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md">
+            <a href="{{ route('ketua-rt.surat-pengantar.index') }}" class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md">
                 <h3 class="font-semibold text-gray-800">Pengajuan Surat</h3>
                 <p class="mt-2 text-sm text-gray-500">
                     Memantau pengajuan surat dari warga.
                 </p>
             </a>
 
-            <a href="" class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md">
+            <a href="{{ route('layanan.informasi.index') }}" class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md">
                 <h3 class="font-semibold text-gray-800">Informasi RT</h3>
                 <p class="mt-2 text-sm text-gray-500">
                     Mengelola informasi dan pengumuman RT.

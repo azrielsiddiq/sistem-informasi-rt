@@ -32,7 +32,7 @@
             <div class="grid grid-cols-2 gap-3 mb-6">
                 <div class="bg-white rounded-xl border border-gray-100 p-4 shadow-sm">
                     <p class="text-xs text-gray-500">Jumlah Regu</p>
-                    <h3 class="text-xl font-bold text-gray-800 mt-2">7 Regu</h3>
+                    <h3 class="text-xl font-bold text-gray-800 mt-2">{{ $jumlahRegu }} Regu</h3>
                 </div>
 
                 <div class="bg-white rounded-xl border border-gray-100 p-4 shadow-sm">
@@ -65,117 +65,39 @@
                         </thead>
 
                         <tbody class="divide-y divide-gray-100 text-gray-700">
-                            <tr>
-                                <td class="px-5 py-4">1</td>
-                                <td class="px-5 py-4 font-medium">Senin</td>
-                                <td class="px-5 py-4">Andi, Budi, Candra</td>
-                                <td class="px-5 py-4">RT 01</td>
-                                <td class="px-5 py-4">22.00 – 04.00</td>
-                            </tr>
-                            <tr>
-                                <td class="px-5 py-4">2</td>
-                                <td class="px-5 py-4 font-medium">Selasa</td>
-                                <td class="px-5 py-4">Dedi, Eko, Fajar</td>
-                                <td class="px-5 py-4">RT 01</td>
-                                <td class="px-5 py-4">22.00 – 04.00</td>
-                            </tr>
-                            <tr>
-                                <td class="px-5 py-4">3</td>
-                                <td class="px-5 py-4 font-medium">Rabu</td>
-                                <td class="px-5 py-4">Gilang, Hendra, Irfan</td>
-                                <td class="px-5 py-4">RT 02</td>
-                                <td class="px-5 py-4">22.00 – 04.00</td>
-                            </tr>
-                            <tr>
-                                <td class="px-5 py-4">4</td>
-                                <td class="px-5 py-4 font-medium">Kamis</td>
-                                <td class="px-5 py-4">Joko, Kiki, Lukman</td>
-                                <td class="px-5 py-4">RT 02</td>
-                                <td class="px-5 py-4">22.00 – 04.00</td>
-                            </tr>
-                            <tr>
-                                <td class="px-5 py-4">5</td>
-                                <td class="px-5 py-4 font-medium">Jumat</td>
-                                <td class="px-5 py-4">Maman, Nanda, Oki</td>
-                                <td class="px-5 py-4">RT 03</td>
-                                <td class="px-5 py-4">22.00 – 04.00</td>
-                            </tr>
-                            <tr>
-                                <td class="px-5 py-4">6</td>
-                                <td class="px-5 py-4 font-medium">Sabtu</td>
-                                <td class="px-5 py-4">Putra, Rudi, Sandi</td>
-                                <td class="px-5 py-4">RT 03</td>
-                                <td class="px-5 py-4">22.00 – 04.00</td>
-                            </tr>
-                            <tr>
-                                <td class="px-5 py-4">7</td>
-                                <td class="px-5 py-4 font-medium">Minggu</td>
-                                <td class="px-5 py-4">Tono, Wahyu, Yudi</td>
-                                <td class="px-5 py-4">RT 01</td>
-                                <td class="px-5 py-4">22.00 – 04.00</td>
-                            </tr>
+                            @forelse ($jadwals as $index => $jadwal)
+                                <tr>
+                                    <td class="px-5 py-4">{{ $index + 1 }}</td>
+                                    <td class="px-5 py-4 font-medium">{{ $jadwal->hari }}</td>
+                                    <td class="px-5 py-4">{{ $jadwal->anggota }}</td>
+                                    <td class="px-5 py-4">{{ $jadwal->wilayah }}</td>
+                                    <td class="px-5 py-4">{{ $jadwal->waktu }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="px-5 py-6 text-center text-gray-500">
+                                        Belum ada jadwal ronda.
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
 
                 <div class="sm:hidden divide-y divide-gray-100">
-
-                    <div class="p-4">
-                        <div class="flex justify-between items-center mb-3">
-                            <h3 class="font-semibold text-gray-800">Senin</h3>
+                    @forelse ($jadwals as $jadwal)
+                        <div class="p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="font-semibold text-gray-800">{{ $jadwal->hari }}</h3>
+                            </div>
+                            <p class="text-sm text-gray-700">{{ $jadwal->anggota }}</p>
+                            <p class="text-xs text-gray-400 mt-2">{{ $jadwal->waktu }} WIB</p>
                         </div>
-                        <p class="text-sm text-gray-700">Andi, Budi, Candra</p>
-                        <p class="text-xs text-gray-400 mt-2">22.00 – 04.00 WIB</p>
-                    </div>
-
-                    <div class="p-4">
-                        <div class="flex justify-between items-center mb-3">
-                            <h3 class="font-semibold text-gray-800">Selasa</h3>
+                    @empty
+                        <div class="p-6 text-center text-sm text-gray-500">
+                            Belum ada jadwal ronda.
                         </div>
-                        <p class="text-sm text-gray-700">Dedi, Eko, Fajar</p>
-                        <p class="text-xs text-gray-400 mt-2">22.00 – 04.00 WIB</p>
-                    </div>
-
-                    <div class="p-4">
-                        <div class="flex justify-between items-center mb-3">
-                            <h3 class="font-semibold text-gray-800">Rabu</h3>
-                        </div>
-                        <p class="text-sm text-gray-700">Gilang, Hendra, Irfan</p>
-                        <p class="text-xs text-gray-400 mt-2">22.00 – 04.00 WIB</p>
-                    </div>
-
-                    <div class="p-4">
-                        <div class="flex justify-between items-center mb-3">
-                            <h3 class="font-semibold text-gray-800">Kamis</h3>
-                        </div>
-                        <p class="text-sm text-gray-700">Joko, Kiki, Lukman</p>
-                        <p class="text-xs text-gray-400 mt-2">22.00 – 04.00 WIB</p>
-                    </div>
-
-                    <div class="p-4">
-                        <div class="flex justify-between items-center mb-3">
-                            <h3 class="font-semibold text-gray-800">Jumat</h3>
-                        </div>
-                        <p class="text-sm text-gray-700">Maman, Nanda, Oki</p>
-                        <p class="text-xs text-gray-400 mt-2">22.00 – 04.00 WIB</p>
-                    </div>
-
-                    <div class="p-4">
-                        <div class="flex justify-between items-center mb-3">
-                            <h3 class="font-semibold text-gray-800">Sabtu</h3>
-                        </div>
-                        <p class="text-sm text-gray-700">Putra, Rudi, Sandi</p>
-                        <p class="text-xs text-gray-400 mt-2">22.00 – 04.00 WIB</p>
-                    </div>
-
-                    <div class="p-4">
-                        <div class="flex justify-between items-center mb-3">
-                            <h3 class="font-semibold text-gray-800">Minggu</h3>
-                        </div>
-                        <p class="text-sm text-gray-700">Tono, Wahyu, Yudi</p>
-                        <p class="text-xs text-gray-400 mt-2">22.00 – 04.00 WIB</p>
-                    </div>
-
+                    @endforelse
                 </div>
             </div>
 

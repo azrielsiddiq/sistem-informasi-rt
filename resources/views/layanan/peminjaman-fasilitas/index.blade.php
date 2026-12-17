@@ -2,6 +2,8 @@
     <div class="min-h-screen bg-gray-50 pb-24 md:pb-8">
         <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
 
+            <x-flash-message />
+
             <div class="mb-6">
                 <h1 class="text-2xl font-bold text-gray-800">
                     Peminjaman Fasilitas RT
@@ -22,63 +24,29 @@
                 </div>
 
                 <div class="divide-y divide-gray-100">
-
-                    <div class="flex items-center justify-between gap-3 py-4">
-                        <div>
-                            <h3 class="text-sm font-medium text-gray-800">
-                                Kursi Plastik
-                            </h3>
-                            <p class="mt-1 text-xs text-gray-500">
-                                Jumlah: 50 unit · Tersedia: 45 unit
-                            </p>
+                    @forelse ($fasilitasList as $fasilitas)
+                        <div class="flex items-center justify-between gap-3 py-4">
+                            <div>
+                                <h3 class="text-sm font-medium text-gray-800">
+                                    {{ $fasilitas->nama }}
+                                </h3>
+                                <p class="mt-1 text-xs text-gray-500">
+                                    Jumlah: {{ $fasilitas->jumlah_total }} unit · Tersedia: {{ $fasilitas->jumlah_tersedia }} unit
+                                </p>
+                            </div>
+                            @if ($fasilitas->jumlah_tersedia > 0)
+                                <span class="shrink-0 rounded-full bg-green-50 px-3 py-1 text-xs text-green-600">
+                                    Tersedia
+                                </span>
+                            @else
+                                <span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-red-600">
+                                    Tidak Tersedia
+                                </span>
+                            @endif
                         </div>
-                        <span class="shrink-0 rounded-full bg-green-50 px-3 py-1 text-xs text-green-600">
-                            Tersedia
-                        </span>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3 py-4">
-                        <div>
-                            <h3 class="text-sm font-medium text-gray-800">
-                                Meja Lipat
-                            </h3>
-                            <p class="mt-1 text-xs text-gray-500">
-                                Jumlah: 10 unit · Tersedia: 8 unit
-                            </p>
-                        </div>
-                        <span class="shrink-0 rounded-full bg-green-50 px-3 py-1 text-xs text-green-600">
-                            Tersedia
-                        </span>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3 py-4">
-                        <div>
-                            <h3 class="text-sm font-medium text-gray-800">
-                                Tenda
-                            </h3>
-                            <p class="mt-1 text-xs text-gray-500">
-                                Jumlah: 3 unit · Tersedia: 1 unit
-                            </p>
-                        </div>
-                        <span class="shrink-0 rounded-full bg-green-50 px-3 py-1 text-xs text-green-600">
-                            Tersedia
-                        </span>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-3 py-4">
-                        <div>
-                            <h3 class="text-sm font-medium text-gray-800">
-                                Sound System
-                            </h3>
-                            <p class="mt-1 text-xs text-gray-500">
-                                Jumlah: 2 unit · Tersedia: 0 unit
-                            </p>
-                        </div>
-                        <span class="shrink-0 rounded-full bg-red-50 px-3 py-1 text-xs text-red-600">
-                            Tidak Tersedia
-                        </span>
-                    </div>
-
+                    @empty
+                        <p class="py-4 text-sm text-gray-500">Belum ada fasilitas RT terdaftar.</p>
+                    @endforelse
                 </div>
             </div>
 
@@ -92,35 +60,41 @@
                     </p>
                 </div>
 
-                <form>
+                <form action="{{ route('layanan.peminjaman-fasilitas.store') }}" method="POST">
+                    @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Nama Peminjam
                             </label>
-                            <input type="text" placeholder="Masukkan nama lengkap"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="text" name="nama_peminjam" value="{{ old('nama_peminjam', Auth::user()->name) }}"
+                                placeholder="Masukkan nama lengkap"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Nomor WhatsApp
                             </label>
-                            <input type="text" placeholder="Masukkan nomor WhatsApp"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="text" name="no_whatsapp" value="{{ old('no_whatsapp') }}"
+                                placeholder="Masukkan nomor WhatsApp"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Pilih Fasilitas
                             </label>
-                            <select
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <select name="fasilitas_id"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                                 <option value="">Pilih fasilitas</option>
-                                <option>Kursi Plastik</option>
-                                <option>Meja Lipat</option>
-                                <option>Tenda</option>
-                                <option disabled>Sound System (Tidak Tersedia)</option>
+                                @foreach ($fasilitasList as $fasilitas)
+                                    <option value="{{ $fasilitas->id }}"
+                                        @disabled($fasilitas->jumlah_tersedia <= 0)
+                                        @selected((string) old('fasilitas_id') === (string) $fasilitas->id)>
+                                        {{ $fasilitas->nama }}{{ $fasilitas->jumlah_tersedia <= 0 ? ' (Tidak Tersedia)' : '' }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -128,38 +102,38 @@
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Jumlah Peminjaman
                             </label>
-                            <input type="number" min="1" placeholder="Masukkan jumlah"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="number" name="jumlah" value="{{ old('jumlah', 1) }}" min="1" placeholder="Masukkan jumlah"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Tanggal Peminjaman
                             </label>
-                            <input type="date"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="date" name="tanggal_pinjam" value="{{ old('tanggal_pinjam') }}"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Tanggal Pengembalian
                             </label>
-                            <input type="date"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="date" name="tanggal_kembali" value="{{ old('tanggal_kembali') }}"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div class="md:col-span-2">
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Keperluan Peminjaman
                             </label>
-                            <textarea rows="4" placeholder="Tuliskan keperluan peminjaman fasilitas..."
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                            <textarea name="keperluan" rows="4" placeholder="Tuliskan keperluan peminjaman fasilitas..."
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>{{ old('keperluan') }}</textarea>
                         </div>
 
                     </div>
 
                     <div class="mt-6 flex justify-end">
-                        <button type="button"
+                        <button type="submit"
                             class="w-full rounded-lg bg-blue-600 px-6 py-3 text-sm font-medium text-white hover:bg-blue-700 sm:w-auto">
                             Ajukan Peminjaman
                         </button>

@@ -5,19 +5,19 @@
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
             <p class="text-sm text-gray-500">Total Kegiatan</p>
-            <h3 class="mt-2 text-3xl font-bold text-gray-800">0</h3>
+            <h3 class="mt-2 text-3xl font-bold text-gray-800">{{ $totalKegiatan ?? 0 }}</h3>
             <p class="mt-2 text-xs text-gray-400">Seluruh kegiatan RT</p>
         </div>
 
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
             <p class="text-sm text-gray-500">Kegiatan Mendatang</p>
-            <h3 class="mt-2 text-3xl font-bold text-blue-600">0</h3>
+            <h3 class="mt-2 text-3xl font-bold text-blue-600">{{ $kegiatanMendatang ?? 0 }}</h3>
             <p class="mt-2 text-xs text-gray-400">Kegiatan yang akan datang</p>
         </div>
 
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
             <p class="text-sm text-gray-500">Informasi Diterbitkan</p>
-            <h3 class="mt-2 text-3xl font-bold text-gray-800">0</h3>
+            <h3 class="mt-2 text-3xl font-bold text-gray-800">{{ $totalInformasi ?? 0 }}</h3>
             <p class="mt-2 text-xs text-gray-400">Informasi untuk warga</p>
         </div>
     </div>
@@ -55,8 +55,22 @@
 
     <div class="mt-8 rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
         <h2 class="text-lg font-semibold text-gray-800">Kegiatan Terbaru</h2>
-        <div class="mt-4 rounded-lg border border-dashed border-gray-300 p-8 text-center">
-            <p class="text-sm text-gray-500">Belum ada kegiatan yang ditampilkan.</p>
-        </div>
+        @if (($kegiatanTerbaru ?? collect())->isNotEmpty())
+            <div class="mt-4 divide-y divide-gray-100">
+                @foreach ($kegiatanTerbaru as $kegiatan)
+                    <div class="py-3 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-sm font-medium text-gray-800">{{ $kegiatan->nama_kegiatan }}</p>
+                            <p class="text-xs text-gray-500 mt-1">{{ $kegiatan->lokasi }} · {{ $kegiatan->waktu }} WIB</p>
+                        </div>
+                        <span class="text-xs text-gray-500">{{ $kegiatan->tanggal?->translatedFormat('d M Y') }}</span>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="mt-4 rounded-lg border border-dashed border-gray-300 p-8 text-center">
+                <p class="text-sm text-gray-500">Belum ada kegiatan yang ditampilkan.</p>
+            </div>
+        @endif
     </div>
 </x-dashboard-layout>

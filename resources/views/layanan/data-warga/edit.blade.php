@@ -1,6 +1,8 @@
 <x-app-layout>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
+        <x-flash-message />
+
         <div class="mb-6">
             <h2 class="text-xl font-semibold text-gray-800">
                 Edit Data Warga
@@ -11,8 +13,9 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-xl p-5">
-            <form action="#" method="POST">
+            <form action="{{ route('layanan.data-warga.update', $warga) }}" method="POST">
                 @csrf
+                @method('PUT')
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
@@ -21,26 +24,26 @@
                             Nama Lengkap
                         </label>
                         <input type="text" name="nama"
-                            value="Budi Santoso"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            value="{{ old('nama', $warga->nama) }}"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">
                             NIK
                         </label>
-                        <input type="text" name="nik"
-                            value="3273010101900001"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="text" name="nik" maxlength="16"
+                            value="{{ old('nik', $warga->nik) }}"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">
                             Nomor Kartu Keluarga
                         </label>
-                        <input type="text" name="no_kk"
-                            value="3273010101900002"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="text" name="no_kk" maxlength="16"
+                            value="{{ old('no_kk', $warga->no_kk) }}"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div>
@@ -48,9 +51,9 @@
                             Jenis Kelamin
                         </label>
                         <select name="jenis_kelamin"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
-                            <option value="L" selected>Laki-laki</option>
-                            <option value="P">Perempuan</option>
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
+                            <option value="L" @selected(old('jenis_kelamin', $warga->jenis_kelamin) === 'L')>Laki-laki</option>
+                            <option value="P" @selected(old('jenis_kelamin', $warga->jenis_kelamin) === 'P')>Perempuan</option>
                         </select>
                     </div>
 
@@ -59,8 +62,8 @@
                             Tempat Lahir
                         </label>
                         <input type="text" name="tempat_lahir"
-                            value="Bandung"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            value="{{ old('tempat_lahir', $warga->tempat_lahir) }}"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div>
@@ -68,8 +71,8 @@
                             Tanggal Lahir
                         </label>
                         <input type="date" name="tanggal_lahir"
-                            value="1990-01-01"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            value="{{ old('tanggal_lahir', $warga->tanggal_lahir?->format('Y-m-d')) }}"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div>
@@ -77,7 +80,7 @@
                             Nomor HP
                         </label>
                         <input type="text" name="no_hp"
-                            value="081234567890"
+                            value="{{ old('no_hp', $warga->no_hp) }}"
                             class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
                     </div>
 
@@ -86,11 +89,11 @@
                             Status dalam Keluarga
                         </label>
                         <select name="status_keluarga"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
-                            <option value="Kepala Keluarga" selected>Kepala Keluarga</option>
-                            <option value="Istri">Istri</option>
-                            <option value="Anak">Anak</option>
-                            <option value="Anggota Keluarga">Anggota Keluarga</option>
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
+                            <option value="Kepala Keluarga" @selected(old('status_keluarga', $warga->status_keluarga) === 'Kepala Keluarga')>Kepala Keluarga</option>
+                            <option value="Istri" @selected(old('status_keluarga', $warga->status_keluarga) === 'Istri')>Istri</option>
+                            <option value="Anak" @selected(old('status_keluarga', $warga->status_keluarga) === 'Anak')>Anak</option>
+                            <option value="Anggota Keluarga" @selected(old('status_keluarga', $warga->status_keluarga) === 'Anggota Keluarga')>Anggota Keluarga</option>
                         </select>
                     </div>
 
@@ -99,7 +102,7 @@
                             Alamat
                         </label>
                         <textarea name="alamat" rows="3"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">Jl. Melati No. 05</textarea>
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>{{ old('alamat', $warga->alamat) }}</textarea>
                     </div>
 
                 </div>

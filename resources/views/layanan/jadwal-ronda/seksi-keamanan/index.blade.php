@@ -2,6 +2,8 @@
     <div class="py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
+            <x-flash-message />
+
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 <div>
                     <h2 class="text-xl font-semibold text-gray-800">
@@ -22,13 +24,13 @@
 
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                     <p class="text-sm text-gray-500">Total Jadwal</p>
-                    <h3 class="text-2xl font-bold text-gray-800 mt-2">8</h3>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-2">{{ $totalJadwal }}</h3>
                     <p class="text-xs text-gray-400 mt-1">Jadwal ronda terdaftar</p>
                 </div>
 
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
                     <p class="text-sm text-gray-500">Jumlah Regu</p>
-                    <h3 class="text-2xl font-bold text-gray-800 mt-2">4</h3>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-2">{{ $jumlahRegu }}</h3>
                     <p class="text-xs text-gray-400 mt-1">Regu ronda terdaftar</p>
                 </div>
 
@@ -41,7 +43,7 @@
                         Daftar Jadwal Ronda
                     </h3>
                     <p class="text-sm text-gray-500 mt-1">
-                        Jadwal ronda warga bulan Desember 2026.
+                        Jadwal ronda warga lingkungan RT.
                     </p>
                 </div>
 
@@ -58,60 +60,32 @@
                         </thead>
 
                         <tbody class="divide-y divide-gray-100 text-gray-700">
-
-                            <tr>
-                                <td class="px-5 py-4">1</td>
-                                <td class="px-5 py-4">Senin</td>
-                                <td class="px-5 py-4">Andi, Budi, Rudi</td>
-                                <td class="px-5 py-4">22.00 - 04.00</td>
-                                <td class="px-5 py-4">
-                                    <div class="flex items-center justify-center gap-3">
-                                        <a href="{{ route('seksi-keamanan.jadwal-ronda.edit') }}"
-                                            class="text-blue-600 hover:text-blue-800">Edit</a>
-                                        <button type="button" class="text-red-600 hover:text-red-800">Hapus</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">2</td>
-                                <td class="px-5 py-4">Selasa</td>
-                                <td class="px-5 py-4">Dedi, Rian, Agus</td>
-                                <td class="px-5 py-4">22.00 - 04.00</td>
-                                <td class="px-5 py-4">
-                                    <div class="flex items-center justify-center gap-3">
-                                        <a href="#" class="text-blue-600 hover:text-blue-800">Edit</a>
-                                        <button type="button" class="text-red-600 hover:text-red-800">Hapus</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">3</td>
-                                <td class="px-5 py-4">Rabu</td>
-                                <td class="px-5 py-4">Rizal, Fajar, Dani</td>
-                                <td class="px-5 py-4">22.00 - 04.00</td>
-                                <td class="px-5 py-4">
-                                    <div class="flex items-center justify-center gap-3">
-                                        <a href="#" class="text-blue-600 hover:text-blue-800">Edit</a>
-                                        <button type="button" class="text-red-600 hover:text-red-800">Hapus</button>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">4</td>
-                                <td class="px-5 py-4">Kamis</td>
-                                <td class="px-5 py-4">Eko, Arif, Ilham</td>
-                                <td class="px-5 py-4">22.00 - 04.00</td>
-                                <td class="px-5 py-4">
-                                    <div class="flex items-center justify-center gap-3">
-                                        <a href="#" class="text-blue-600 hover:text-blue-800">Edit</a>
-                                        <button type="button" class="text-red-600 hover:text-red-800">Hapus</button>
-                                    </div>
-                                </td>
-                            </tr>
-
+                            @forelse ($jadwals as $index => $jadwal)
+                                <tr>
+                                    <td class="px-5 py-4">{{ $index + 1 }}</td>
+                                    <td class="px-5 py-4">{{ $jadwal->hari }}</td>
+                                    <td class="px-5 py-4">{{ $jadwal->anggota }}</td>
+                                    <td class="px-5 py-4">{{ $jadwal->waktu }}</td>
+                                    <td class="px-5 py-4">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <a href="{{ route('seksi-keamanan.jadwal-ronda.edit', $jadwal) }}"
+                                                class="text-blue-600 hover:text-blue-800">Edit</a>
+                                            <form method="POST" action="{{ route('seksi-keamanan.jadwal-ronda.destroy', $jadwal) }}"
+                                                onsubmit="return confirm('Yakin ingin menghapus jadwal ronda ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-red-600 hover:text-red-800">Hapus</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="px-5 py-6 text-center text-gray-500">
+                                        Belum ada jadwal ronda.
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>

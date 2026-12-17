@@ -2,6 +2,8 @@
     <div class="min-h-screen bg-gray-50 pb-24 md:pb-8">
         <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6">
 
+            <x-flash-message />
+
             <div class="mb-6">
                 <h1 class="text-2xl font-bold text-gray-800">
                     Pengaduan Lingkungan
@@ -39,30 +41,28 @@
                     Isi informasi berikut untuk menyampaikan pengaduan.
                 </p>
 
-                <form>
+                <form action="{{ route('layanan.pengaduan.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
                     <div class="space-y-4">
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 Judul Pengaduan
                             </label>
-                            <input type="text" placeholder="Contoh: Lampu jalan mati"
-                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="text" name="judul" value="{{ old('judul') }}" placeholder="Contoh: Lampu jalan mati"
+                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 Kategori Pengaduan
                             </label>
-                            <select
-                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <select name="kategori"
+                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                                 <option value="">Pilih kategori pengaduan</option>
-                                <option>Kebersihan Lingkungan</option>
-                                <option>Keamanan</option>
-                                <option>Fasilitas Umum</option>
-                                <option>Infrastruktur Jalan</option>
-                                <option>Ketertiban Warga</option>
-                                <option>Lainnya</option>
+                                @foreach (['Kebersihan Lingkungan', 'Keamanan', 'Fasilitas Umum', 'Infrastruktur Jalan', 'Ketertiban Warga', 'Lainnya'] as $kat)
+                                    <option value="{{ $kat }}" @selected(old('kategori') === $kat)>{{ $kat }}</option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -70,30 +70,30 @@
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 Lokasi Kejadian
                             </label>
-                            <input type="text" placeholder="Masukkan lokasi kejadian"
-                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="text" name="lokasi" value="{{ old('lokasi') }}" placeholder="Masukkan lokasi kejadian"
+                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 Deskripsi Pengaduan
                             </label>
-                            <textarea rows="4" placeholder="Jelaskan permasalahan yang ingin dilaporkan..."
-                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                            <textarea name="deskripsi" rows="4" placeholder="Jelaskan permasalahan yang ingin dilaporkan..."
+                                class="w-full rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500" required>{{ old('deskripsi') }}</textarea>
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 Foto Pendukung
                             </label>
-                            <input type="file" accept="image/*"
+                            <input type="file" name="foto" accept="image/*"
                                 class="w-full text-sm text-gray-500 border border-gray-200 rounded-xl p-3">
                             <p class="text-xs text-gray-400 mt-2">
                                 Unggah foto jika diperlukan.
                             </p>
                         </div>
 
-                        <button type="button"
+                        <button type="submit"
                             class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3 rounded-xl transition">
                             Kirim Pengaduan
                         </button>

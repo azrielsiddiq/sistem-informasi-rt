@@ -8,11 +8,11 @@
                     <span
                         class="inline-flex px-3 py-1 text-xs font-medium
                         text-blue-700 bg-blue-50 rounded-full">
-                        Informasi RT
+                        {{ $informasi->kategori }}
                     </span>
 
                     <h1 class="mt-4 text-2xl md:text-3xl font-bold text-gray-800">
-                        Pemberitahuan Kerja Bakti Lingkungan
+                        {{ $informasi->judul }}
                     </h1>
 
                     <div class="flex flex-wrap gap-4 mt-4 text-sm text-gray-500">
@@ -21,61 +21,54 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            12 Desember 2026
+                            {{ $informasi->tanggal?->translatedFormat('d F Y') }}
                         </span>
 
-                        <span class="flex items-center gap-1">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="9" stroke-width="2" />
-                                <path stroke-linecap="round" stroke-width="2" d="M12 7v5l3 2" />
-                            </svg>
-                            08:00 WIB
-                        </span>
+                        @if ($informasi->waktu)
+                            <span class="flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9" stroke-width="2" />
+                                    <path stroke-linecap="round" stroke-width="2" d="M12 7v5l3 2" />
+                                </svg>
+                                {{ $informasi->waktu }} WIB
+                            </span>
+                        @endif
                     </div>
                 </div>
 
                 <div class="p-5 md:p-8">
 
                     <div class="text-gray-700 text-sm md:text-base leading-7 space-y-4">
-                        <p>
-                            Kepada seluruh warga RT, diberitahukan bahwa
-                            kegiatan kerja bakti lingkungan akan dilaksanakan
-                            sebagai bentuk kepedulian bersama terhadap
-                            kebersihan dan kenyamanan lingkungan.
-                        </p>
+                        <p class="whitespace-pre-line">{{ $informasi->isi }}</p>
 
-                        <p class="font-semibold text-gray-800">
-                            Kegiatan akan dilaksanakan pada:
-                        </p>
+                        @if ($informasi->hari_tanggal_kegiatan || $informasi->waktu_kegiatan || $informasi->tempat_kegiatan)
+                            <p class="font-semibold text-gray-800">
+                                Kegiatan akan dilaksanakan pada:
+                            </p>
 
-                        <div class="bg-blue-50 rounded-xl p-4 space-y-3">
-                            <div class="flex justify-between gap-3">
-                                <span class="text-gray-500">Hari / Tanggal</span>
-                                <span class="font-medium text-gray-800 text-right">Minggu, 14 Desember 2026</span>
+                            <div class="bg-blue-50 rounded-xl p-4 space-y-3">
+                                @if ($informasi->hari_tanggal_kegiatan)
+                                    <div class="flex justify-between gap-3">
+                                        <span class="text-gray-500">Hari / Tanggal</span>
+                                        <span class="font-medium text-gray-800 text-right">{{ $informasi->hari_tanggal_kegiatan }}</span>
+                                    </div>
+                                @endif
+
+                                @if ($informasi->waktu_kegiatan)
+                                    <div class="flex justify-between gap-3">
+                                        <span class="text-gray-500">Waktu</span>
+                                        <span class="font-medium text-gray-800">{{ $informasi->waktu_kegiatan }}</span>
+                                    </div>
+                                @endif
+
+                                @if ($informasi->tempat_kegiatan)
+                                    <div class="flex justify-between gap-3">
+                                        <span class="text-gray-500">Tempat</span>
+                                        <span class="font-medium text-gray-800">{{ $informasi->tempat_kegiatan }}</span>
+                                    </div>
+                                @endif
                             </div>
-
-                            <div class="flex justify-between gap-3">
-                                <span class="text-gray-500">Waktu</span>
-                                <span class="font-medium text-gray-800">07.00 WIB - Selesai</span>
-                            </div>
-
-                            <div class="flex justify-between gap-3">
-                                <span class="text-gray-500">Tempat</span>
-                                <span class="font-medium text-gray-800">Lingkungan RT</span>
-                            </div>
-                        </div>
-
-                        <p>
-                            Seluruh warga diharapkan dapat berpartisipasi
-                            dalam kegiatan ini. Mohon membawa peralatan
-                            kebersihan masing-masing.
-                        </p>
-
-                        <p>
-                            Demikian pemberitahuan ini disampaikan.
-                            Atas perhatian dan partisipasi seluruh warga,
-                            kami ucapkan terima kasih.
-                        </p>
+                        @endif
                     </div>
                 </div>
 
@@ -90,7 +83,7 @@
 
                         <div>
                             <p class="text-sm font-semibold text-gray-800">
-                                Pengurus RT
+                                {{ $informasi->user?->name ?? 'Pengurus RT' }}
                             </p>
                             <p class="text-xs text-gray-500">
                                 Informasi resmi lingkungan RT
@@ -102,7 +95,7 @@
             </div>
 
             <div class="mt-6">
-                <button type="button" onclick="window.history.back()"
+                <a href="{{ route('layanan.informasi.index') }}"
                     class="w-full flex items-center justify-center gap-2
                     px-5 py-3.5 bg-white border border-gray-200
                     text-gray-700 font-semibold text-sm rounded-xl
@@ -114,7 +107,7 @@
                     </svg>
 
                     Kembali
-                </button>
+                </a>
             </div>
 
         </div>

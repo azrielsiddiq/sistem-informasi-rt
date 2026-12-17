@@ -6,7 +6,7 @@
 
         <div class="bg-white p-5 rounded-xl border border-gray-200">
             <p class="text-sm text-gray-500">Produk Terdaftar</p>
-            <h3 class="text-2xl font-semibold text-gray-800 mt-2">0</h3>
+            <h3 class="text-2xl font-semibold text-gray-800 mt-2">{{ $totalProduk ?? 0 }}</h3>
         </div>
 
         <div class="bg-white p-5 rounded-xl border border-gray-200">

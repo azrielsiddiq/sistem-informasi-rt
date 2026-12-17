@@ -1,6 +1,8 @@
 <x-app-layout>
     <div class="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto">
 
+        <x-flash-message />
+
         <div class="mb-6">
             <h2 class="text-xl font-semibold text-gray-800">
                 Tambah Kegiatan
@@ -11,7 +13,7 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-xl p-5">
-            <form action="#" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('seksi-keamanan.kegiatan.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="space-y-5">
@@ -20,8 +22,8 @@
                         <label class="block text-sm font-medium text-gray-700 mb-2">
                             Nama Kegiatan
                         </label>
-                        <input type="text" name="nama_kegiatan" placeholder="Contoh: Kerja Bakti Lingkungan"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="text" name="nama_kegiatan" value="{{ old('nama_kegiatan') }}" placeholder="Contoh: Kerja Bakti Lingkungan"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -29,16 +31,16 @@
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 Tanggal Kegiatan
                             </label>
-                            <input type="date" name="tanggal"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="date" name="tanggal" value="{{ old('tanggal') }}"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">
                                 Waktu Kegiatan
                             </label>
-                            <input type="time" name="waktu"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="time" name="waktu" value="{{ old('waktu') }}"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
                     </div>
 
@@ -46,8 +48,8 @@
                         <label class="block text-sm font-medium text-gray-700 mb-2">
                             Lokasi Kegiatan
                         </label>
-                        <input type="text" name="lokasi" placeholder="Masukkan lokasi kegiatan"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                        <input type="text" name="lokasi" value="{{ old('lokasi') }}" placeholder="Masukkan lokasi kegiatan"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div>
@@ -55,7 +57,7 @@
                             Deskripsi Kegiatan
                         </label>
                         <textarea name="deskripsi" rows="4" placeholder="Jelaskan informasi kegiatan..."
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>{{ old('deskripsi') }}</textarea>
                     </div>
 
                     <div>

@@ -2,6 +2,8 @@
     <div class="min-h-screen bg-gray-50 pb-24 md:pb-8">
         <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6">
 
+            <x-flash-message />
+
             <div class="mb-6">
                 <h1 class="text-2xl font-bold text-gray-800">
                     Iuran Warga
@@ -27,11 +29,11 @@
                 </p>
 
                 <h2 class="text-3xl font-bold mt-2">
-                    Rp1.000.000
+                    Rp{{ number_format($totalDanaTerkumpul, 0, ',', '.') }}
                 </h2>
 
                 <p class="text-sm text-blue-100 mt-3">
-                    Periode Desember 2026
+                    Periode {{ $periodeTerbaru }}
                 </p>
             </div>
 
@@ -41,7 +43,7 @@
                         Iuran Per Bulan
                     </p>
                     <h3 class="text-xl font-bold text-gray-800 mt-2">
-                        Rp25.000
+                        Rp{{ number_format($iuranPerBulan, 0, ',', '.') }}
                     </h3>
                     <p class="text-xs text-gray-400 mt-1">
                         Per kepala keluarga
@@ -53,7 +55,7 @@
                         Jumlah Kepala Keluarga
                     </p>
                     <h3 class="text-xl font-bold text-gray-800 mt-2">
-                        50 KK
+                        {{ $jumlahKk }} KK
                     </h3>
                     <p class="text-xs text-gray-400 mt-1">
                         Warga terdaftar
@@ -72,31 +74,23 @@
                     </p>
                 </div>
 
-                <div class="p-5 flex flex-col sm:flex-row gap-3">
-                    <select
+                <form method="GET" action="{{ route('layanan.iuran.index') }}" class="p-5 flex flex-col sm:flex-row gap-3">
+                    <select name="bulan" onchange="this.form.submit()"
                         class="w-full sm:w-1/2 rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500">
-                        <option>Semua Bulan</option>
-                        <option>Januari</option>
-                        <option>Februari</option>
-                        <option>Maret</option>
-                        <option>April</option>
-                        <option>Mei</option>
-                        <option>Juni</option>
-                        <option>Juli</option>
-                        <option>Agustus</option>
-                        <option>September</option>
-                        <option>Oktober</option>
-                        <option>November</option>
-                        <option>Desember</option>
+                        <option value="">Semua Bulan</option>
+                        @foreach (array_keys(\App\Models\Iuran::BULAN_MAP) as $namaBulan)
+                            <option value="{{ $namaBulan }}" @selected(($bulan ?? '') === $namaBulan)>{{ $namaBulan }}</option>
+                        @endforeach
                     </select>
 
-                    <select
+                    <select name="tahun" onchange="this.form.submit()"
                         class="w-full sm:w-1/2 rounded-xl border-gray-200 text-sm focus:border-blue-500 focus:ring-blue-500">
-                        <option>2026</option>
-                        <option>2025</option>
-                        <option>2024</option>
+                        <option value="">Semua Tahun</option>
+                        @foreach ($tahunOptions as $thn)
+                            <option value="{{ $thn }}" @selected((string) ($tahun ?? '') === (string) $thn)>{{ $thn }}</option>
+                        @endforeach
                     </select>
-                </div>
+                </form>
 
                 <div class="hidden sm:block overflow-x-auto">
                     <table class="w-full text-sm text-left">
@@ -114,168 +108,55 @@
                         </thead>
 
                         <tbody class="divide-y divide-gray-100 text-gray-700">
-                            <tr>
-                                <td class="px-5 py-4">1</td>
-                                <td class="px-5 py-4 font-medium">Desember</td>
-                                <td class="px-5 py-4">2026</td>
-                                <td class="px-5 py-4 font-semibold text-blue-600">Rp1.000.000</td>
+                            @forelse ($iurans as $index => $iuran)
+                                <tr>
+                                    <td class="px-5 py-4">{{ $index + 1 }}</td>
+                                    <td class="px-5 py-4 font-medium">{{ $iuran->bulan }}</td>
+                                    <td class="px-5 py-4">{{ $iuran->tahun }}</td>
+                                    <td class="px-5 py-4 font-semibold text-blue-600">Rp{{ number_format($iuran->total_dana, 0, ',', '.') }}</td>
 
-                                @if (Auth::user()->role === 'bendahara')
-                                    <td class="px-5 py-4 text-right">
-                                        <a href="{{ route('layanan.iuran.edit') }}"
-                                            class="inline-flex px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100">
-                                            Edit
-                                        </a>
+                                    @if (Auth::user()->role === 'bendahara')
+                                        <td class="px-5 py-4 text-right">
+                                            <a href="{{ route('layanan.iuran.edit', $iuran) }}"
+                                                class="inline-flex px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100">
+                                                Edit
+                                            </a>
+                                        </td>
+                                    @endif
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="{{ Auth::user()->role === 'bendahara' ? 5 : 4 }}" class="px-5 py-6 text-center text-gray-500">
+                                        Belum ada data iuran.
                                     </td>
-                                @endif
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">2</td>
-                                <td class="px-5 py-4 font-medium">November</td>
-                                <td class="px-5 py-4">2026</td>
-                                <td class="px-5 py-4 font-semibold text-blue-600">Rp950.000</td>
-
-                                @if (Auth::user()->role === 'bendahara')
-                                    <td class="px-5 py-4 text-right">
-                                        <a href="#"
-                                            class="inline-flex px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100">
-                                            Edit
-                                        </a>
-                                    </td>
-                                @endif
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">3</td>
-                                <td class="px-5 py-4 font-medium">Oktober</td>
-                                <td class="px-5 py-4">2026</td>
-                                <td class="px-5 py-4 font-semibold text-blue-600">Rp1.025.000</td>
-
-                                @if (Auth::user()->role === 'bendahara')
-                                    <td class="px-5 py-4 text-right">
-                                        <a href="#"
-                                            class="inline-flex px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100">
-                                            Edit
-                                        </a>
-                                    </td>
-                                @endif
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">4</td>
-                                <td class="px-5 py-4 font-medium">September</td>
-                                <td class="px-5 py-4">2026</td>
-                                <td class="px-5 py-4 font-semibold text-blue-600">Rp900.000</td>
-
-                                @if (Auth::user()->role === 'bendahara')
-                                    <td class="px-5 py-4 text-right">
-                                        <a href="#"
-                                            class="inline-flex px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100">
-                                            Edit
-                                        </a>
-                                    </td>
-                                @endif
-                            </tr>
-
-                            <tr>
-                                <td class="px-5 py-4">5</td>
-                                <td class="px-5 py-4 font-medium">Agustus</td>
-                                <td class="px-5 py-4">2026</td>
-                                <td class="px-5 py-4 font-semibold text-blue-600">Rp1.050.000</td>
-
-                                @if (Auth::user()->role === 'bendahara')
-                                    <td class="px-5 py-4 text-right">
-                                        <a href="#"
-                                            class="inline-flex px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100">
-                                            Edit
-                                        </a>
-                                    </td>
-                                @endif
-                            </tr>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
 
                 <div class="sm:hidden divide-y divide-gray-100">
+                    @forelse ($iurans as $iuran)
+                        <div class="p-4 flex justify-between items-center gap-3">
+                            <div>
+                                <p class="font-medium text-gray-800">{{ $iuran->bulan }} {{ $iuran->tahun }}</p>
+                                <p class="text-xs text-gray-400 mt-1">Dana terkumpul</p>
+                                <p class="font-semibold text-blue-600 mt-1">Rp{{ number_format($iuran->total_dana, 0, ',', '.') }}</p>
+                            </div>
 
-                    <div class="p-4 flex justify-between items-center gap-3">
-                        <div>
-                            <p class="font-medium text-gray-800">Desember 2026</p>
-                            <p class="text-xs text-gray-400 mt-1">Dana terkumpul</p>
-                            <p class="font-semibold text-blue-600 mt-1">Rp1.000.000</p>
+                            @if (Auth::user()->role === 'bendahara')
+                                <a href="{{ route('layanan.iuran.edit', $iuran) }}"
+                                    class="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg">
+                                    Edit
+                                </a>
+                            @endif
                         </div>
-
-                        @if (Auth::user()->role === 'bendahara')
-                            <a href="{{ route('layanan.iuran.edit') }}"
-                                class="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg">
-                                Edit
-                            </a>
-                        @endif
-                    </div>
-
-                    <div class="p-4 flex justify-between items-center gap-3">
-                        <div>
-                            <p class="font-medium text-gray-800">November 2026</p>
-                            <p class="text-xs text-gray-400 mt-1">Dana terkumpul</p>
-                            <p class="font-semibold text-blue-600 mt-1">Rp950.000</p>
+                    @empty
+                        <div class="p-6 text-center text-sm text-gray-500">
+                            Belum ada data iuran.
                         </div>
-
-                        @if (Auth::user()->role === 'bendahara')
-                            <a href="#"
-                                class="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg">
-                                Edit
-                            </a>
-                        @endif
-                    </div>
-
-                    <div class="p-4 flex justify-between items-center gap-3">
-                        <div>
-                            <p class="font-medium text-gray-800">Oktober 2026</p>
-                            <p class="text-xs text-gray-400 mt-1">Dana terkumpul</p>
-                            <p class="font-semibold text-blue-600 mt-1">Rp1.025.000</p>
-                        </div>
-
-                        @if (Auth::user()->role === 'bendahara')
-                            <a href="#"
-                                class="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg">
-                                Edit
-                            </a>
-                        @endif
-                    </div>
-
-                    <div class="p-4 flex justify-between items-center gap-3">
-                        <div>
-                            <p class="font-medium text-gray-800">September 2026</p>
-                            <p class="text-xs text-gray-400 mt-1">Dana terkumpul</p>
-                            <p class="font-semibold text-blue-600 mt-1">Rp900.000</p>
-                        </div>
-
-                        @if (Auth::user()->role === 'bendahara')
-                            <a href="#"
-                                class="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg">
-                                Edit
-                            </a>
-                        @endif
-                    </div>
-
-                    <div class="p-4 flex justify-between items-center gap-3">
-                        <div>
-                            <p class="font-medium text-gray-800">Agustus 2026</p>
-                            <p class="text-xs text-gray-400 mt-1">Dana terkumpul</p>
-                            <p class="font-semibold text-blue-600 mt-1">Rp1.050.000</p>
-                        </div>
-
-                        @if (Auth::user()->role === 'bendahara')
-                            <a href="#"
-                                class="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 rounded-lg">
-                                Edit
-                            </a>
-                        @endif
-                    </div>
-
+                    @endforelse
                 </div>
-
 
             </div>
 

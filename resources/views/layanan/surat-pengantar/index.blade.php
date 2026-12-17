@@ -2,6 +2,8 @@
     <div class="min-h-screen bg-gray-50 pb-24 md:pb-8">
         <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
 
+            <x-flash-message />
+
             <div class="mb-6">
                 <h1 class="text-2xl font-bold text-gray-800">
                     Layanan Surat Pengantar
@@ -89,44 +91,46 @@
                     </p>
                 </div>
 
-                <form>
+                <form action="{{ route('layanan.surat-pengantar.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Nama Lengkap
                             </label>
-                            <input type="text" placeholder="Masukkan nama lengkap"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="text" name="nama_lengkap" value="{{ old('nama_lengkap', Auth::user()->name) }}"
+                                placeholder="Masukkan nama lengkap"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 NIK
                             </label>
-                            <input type="text" placeholder="Masukkan NIK"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="text" name="nik" value="{{ old('nik') }}" maxlength="16"
+                                placeholder="Masukkan NIK"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Nomor WhatsApp
                             </label>
-                            <input type="text" placeholder="Masukkan nomor WhatsApp"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <input type="text" name="no_whatsapp" value="{{ old('no_whatsapp') }}"
+                                placeholder="Masukkan nomor WhatsApp"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Jenis Surat
                             </label>
-                            <select
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            <select name="jenis_surat"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                                 <option value="">Pilih jenis surat</option>
-                                <option>Surat Pengantar KTP</option>
-                                <option>Surat Pengantar Kartu Keluarga</option>
-                                <option>Surat Keterangan Domisili</option>
-                                <option>Surat Keterangan Usaha</option>
-                                <option>Lainnya</option>
+                                @foreach (['Surat Pengantar KTP', 'Surat Pengantar Kartu Keluarga', 'Surat Keterangan Domisili', 'Surat Keterangan Usaha', 'Lainnya'] as $jenis)
+                                    <option value="{{ $jenis }}" @selected(old('jenis_surat') === $jenis)>{{ $jenis }}</option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -134,15 +138,15 @@
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Keperluan Surat
                             </label>
-                            <textarea rows="3" placeholder="Jelaskan keperluan pembuatan surat..."
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                            <textarea name="keperluan" rows="3" placeholder="Jelaskan keperluan pembuatan surat..."
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>{{ old('keperluan') }}</textarea>
                         </div>
 
                         <div class="md:col-span-2">
                             <label class="mb-2 block text-sm font-medium text-gray-700">
                                 Dokumen Pendukung
                             </label>
-                            <input type="file"
+                            <input type="file" name="dokumen_pendukung" accept=".pdf,.jpg,.jpeg,.png"
                                 class="w-full rounded-lg border border-gray-300 bg-white text-sm text-gray-600 file:mr-4 file:border-0 file:bg-gray-100 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200">
                             <p class="mt-2 text-xs text-gray-400">
                                 Format file PDF, JPG, atau PNG.
@@ -152,7 +156,7 @@
                     </div>
 
                     <div class="mt-6 flex justify-end">
-                        <button type="button"
+                        <button type="submit"
                             class="w-full rounded-lg bg-blue-600 px-6 py-3 text-sm font-medium text-white hover:bg-blue-700 sm:w-auto">
                             Ajukan Surat
                         </button>

@@ -8,17 +8,17 @@
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
             <p class="text-sm text-gray-500">Total Dana Terkumpul</p>
             <h3 class="mt-2 text-2xl font-bold text-blue-600">
-                Rp1.000.000
+                Rp{{ number_format($totalDanaTerkumpul ?? 0, 0, ',', '.') }}
             </h3>
             <p class="mt-2 text-xs text-gray-400">
-                Periode Desember 2026
+                Periode {{ $periodeTerbaru ?? '-' }}
             </p>
         </div>
 
         <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-100">
             <p class="text-sm text-gray-500">Iuran Per Bulan</p>
             <h3 class="mt-2 text-2xl font-bold text-gray-800">
-                Rp25.000
+                Rp{{ number_format($iuranPerBulan ?? 25000, 0, ',', '.') }}
             </h3>
             <p class="mt-2 text-xs text-gray-400">
                 Per kepala keluarga

@@ -1,6 +1,8 @@
 <x-app-layout>
     <div class="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto">
 
+        <x-flash-message />
+
         <div class="mb-6">
             <h2 class="text-xl font-semibold text-gray-800">
                 Edit Kegiatan
@@ -11,8 +13,9 @@
         </div>
 
         <div class="bg-white border border-gray-200 rounded-xl p-5">
-            <form action="#" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('seksi-keamanan.kegiatan.update', $kegiatan) }}" method="POST" enctype="multipart/form-data">
                 @csrf
+                @method('PUT')
 
                 <div class="space-y-5">
 
@@ -21,8 +24,8 @@
                             Nama Kegiatan
                         </label>
                         <input type="text" name="nama_kegiatan"
-                            value="Kerja Bakti Lingkungan"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            value="{{ old('nama_kegiatan', $kegiatan->nama_kegiatan) }}"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -31,8 +34,8 @@
                                 Tanggal Kegiatan
                             </label>
                             <input type="date" name="tanggal"
-                                value="2026-12-14"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                                value="{{ old('tanggal', $kegiatan->tanggal?->format('Y-m-d')) }}"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
 
                         <div>
@@ -40,8 +43,8 @@
                                 Waktu Kegiatan
                             </label>
                             <input type="time" name="waktu"
-                                value="07:00"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                                value="{{ substr(str_replace('.', ':', (string) old('waktu', $kegiatan->waktu)), 0, 5) }}"
+                                class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                         </div>
                     </div>
 
@@ -50,8 +53,8 @@
                             Lokasi Kegiatan
                         </label>
                         <input type="text" name="lokasi"
-                            value="Lingkungan RT 05"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                            value="{{ old('lokasi', $kegiatan->lokasi) }}"
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
                     </div>
 
                     <div>
@@ -59,7 +62,7 @@
                             Deskripsi Kegiatan
                         </label>
                         <textarea name="deskripsi" rows="4"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">Kegiatan membersihkan lingkungan dan saluran air sekitar RT.</textarea>
+                            class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>{{ old('deskripsi', $kegiatan->deskripsi) }}</textarea>
                     </div>
 
                     <div>
